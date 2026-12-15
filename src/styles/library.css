@@ -1,0 +1,299 @@
+/* The archive is an editorial light surface -------------------------------- */
+
+.page.library {
+  background: var(--lab);
+  color: var(--slate);
+}
+
+.library-hero {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(900px 400px at 18% 0%, rgba(0, 242, 255, 0.12), transparent 70%),
+    var(--void);
+}
+
+.library-hero h1 {
+  max-width: 22ch;
+  margin-bottom: 1.5rem;
+  color: #f4f8ff;
+}
+
+.library-lede {
+  max-width: 64ch;
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  color: #b6c2d6;
+}
+
+.library .section h2 {
+  color: var(--slate);
+}
+
+.library .eyebrow--dark {
+  color: #0e7490;
+}
+
+.library .section-head p {
+  color: var(--slate-2);
+}
+
+.library :focus-visible,
+.flip-card :focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px rgba(10, 15, 30, 0.55);
+}
+
+/* Complexity chart -------------------------------------------------------- */
+
+.chart-panel {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--r-lg);
+  background: #fff;
+  box-shadow: 0 40px 90px -70px rgba(15, 23, 42, 0.6);
+}
+
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.chart figcaption .mono-label {
+  color: #64748b;
+}
+
+.chart h3 {
+  margin: 0.6rem 0 0.7rem;
+  font-size: 1.5rem;
+  color: var(--slate);
+}
+
+.chart p {
+  max-width: 72ch;
+  font-size: 0.95rem;
+  color: var(--slate-2);
+}
+
+.chart svg {
+  width: 100%;
+  height: auto;
+}
+
+.chart-axis {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  fill: #64748b;
+}
+
+.chart-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  fill: #0e7490;
+}
+
+.chart-label--gold {
+  fill: #b45309;
+}
+
+/* Flip cards -------------------------------------------------------------- */
+
+.flip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.flip-card {
+  min-height: 490px;
+  perspective: 1600px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 490px;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.6rem;
+  overflow: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--r-lg);
+  background: #fff;
+  backface-visibility: hidden;
+  box-shadow: 0 30px 70px -60px rgba(15, 23, 42, 0.8);
+}
+
+.flip-face--back {
+  transform: rotateY(180deg);
+  border-color: rgba(0, 242, 255, 0.3);
+  background: linear-gradient(180deg, #0c1322, #0a0f1e);
+  color: #e2e8f0;
+}
+
+.flip-face--back .mono-label {
+  color: var(--cyan);
+}
+
+.flip-face h3 {
+  font-size: 1.35rem;
+  color: var(--slate);
+}
+
+.flip-face p {
+  flex: 1;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--slate-2);
+}
+
+.flip-metrics {
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0.9rem 0;
+  border-block: 1px solid #e2e8f0;
+}
+
+.flip-metrics dt {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.flip-metrics dd {
+  margin: 0.3rem 0 0;
+  font-family: var(--mono);
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.flip-face .btn {
+  align-self: flex-start;
+}
+
+.pseudo {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid rgba(0, 242, 255, 0.18);
+  border-radius: 10px;
+  background: rgba(0, 242, 255, 0.07);
+  color: #a5f3fc;
+  font-size: 0.72rem;
+  line-height: 1.75;
+}
+
+.flip-note {
+  flex: 0;
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+/* Complexity table -------------------------------------------------------- */
+
+.table-panel {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--r-lg);
+  background: #fff;
+  box-shadow: 0 30px 70px -70px rgba(15, 23, 42, 0.7);
+}
+
+.table-panel table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+}
+
+.table-panel th,
+.table-panel td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #eef2f7;
+  text-align: left;
+  font-size: 0.92rem;
+  color: var(--slate-2);
+}
+
+.table-panel thead th {
+  background: #f8fafc;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.table-panel tbody th {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.table-panel tbody tr:last-child th,
+.table-panel tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.mono-cell {
+  font-family: var(--mono);
+  color: #0e7490;
+}
+
+/* Editorial note ---------------------------------------------------------- */
+
+.library-note {
+  max-width: 78ch;
+  margin-top: 3.5rem;
+}
+
+.library-note h2 {
+  margin-bottom: 1.2rem;
+  font-size: 1.8rem;
+}
+
+.library-note p {
+  margin-bottom: 1.1rem;
+  font-size: 1rem;
+  color: var(--slate-2);
+}
+
+.library-note code {
+  padding: 0.1rem 0.35rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  background: #eef2f7;
+  font-size: 0.85em;
+}
+
+.library-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 640px) {
+  .flip-card,
+  .flip-card-inner {
+    min-height: 560px;
+  }
+}

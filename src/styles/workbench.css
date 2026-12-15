@@ -1,0 +1,467 @@
+/* Specimen strip ---------------------------------------------------------- */
+
+.specimen-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.specimen-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.chip--specimen {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.6rem 0.95rem;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.chip--specimen b {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: #f4f8ff;
+}
+
+.chip--specimen span {
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+/* Laboratory grid --------------------------------------------------------- */
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1fr 44px 1fr;
+  align-items: stretch;
+  margin-bottom: 2.5rem;
+}
+
+.lab-spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.lab-spine::before,
+.lab-spine::after {
+  content: '';
+  width: 1px;
+  flex: 1;
+  background: linear-gradient(180deg, transparent, var(--line-strong), transparent);
+}
+
+.lab-spine span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(0, 242, 255, 0.55);
+  box-shadow: 0 0 12px rgba(0, 242, 255, 0.65);
+}
+
+/* Sequence panels (lab sheets) ------------------------------------------- */
+
+.seq-panel {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2.2vw, 1.9rem);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #ffffff, #f4f7fb);
+  color: var(--slate);
+  box-shadow: 0 50px 100px -70px rgba(2, 6, 23, 0.95);
+}
+
+.seq-panel .mono-label {
+  color: #64748b;
+}
+
+.seq-panel-head h2 {
+  margin: 0.7rem 0 0.6rem;
+  font-size: 1.45rem;
+  color: var(--slate);
+}
+
+.seq-panel-head p {
+  min-height: 3.4em;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--slate-2);
+}
+
+.seq-field {
+  position: relative;
+  margin-top: 1.1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: #fff;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.seq-field:focus-within {
+  border-color: #0891b2;
+  box-shadow: 0 0 0 4px rgba(0, 242, 255, 0.2);
+}
+
+.seq-field.is-dragging {
+  border-color: #0e7490;
+  background: #f0fdff;
+  box-shadow: 0 0 0 4px rgba(0, 242, 255, 0.28);
+}
+
+.seq-input {
+  width: 100%;
+  min-height: 134px;
+  padding: 1rem 1.1rem;
+  border: 0;
+  outline: none;
+  resize: vertical;
+  background: transparent;
+  color: #0f172a;
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  letter-spacing: 0.18em;
+  line-height: 1.9;
+  text-transform: uppercase;
+}
+
+.seq-input::placeholder {
+  color: #94a3b8;
+  letter-spacing: 0.1em;
+}
+
+.seq-field-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.9rem;
+  border-top: 1px solid #e2e8f0;
+  border-radius: 0 0 11px 11px;
+  background: #f8fafc;
+}
+
+.seq-field-foot .mono-label {
+  font-size: 0.58rem;
+  color: #94a3b8;
+}
+
+.seq-field-foot .link-btn,
+.seq-meta .link-btn {
+  color: #0e7490;
+  font-size: 0.6rem;
+}
+
+.seq-meta {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--slate-2);
+}
+
+.seq-meta b {
+  color: #0f172a;
+}
+
+.seq-meta .link-btn {
+  margin-left: auto;
+}
+
+.field-note {
+  margin-top: 0.7rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.field-note--warn {
+  color: #b45309;
+}
+
+.field-note--error {
+  color: #b91c1c;
+}
+
+/* Configuration ----------------------------------------------------------- */
+
+.config-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.config-main {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.config-head h2 {
+  margin-top: 0.6rem;
+  font-size: 1.5rem;
+}
+
+.algo-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 1.6rem 0;
+}
+
+.algo-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.05);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.algo-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.algo-option:hover {
+  border-color: rgba(0, 242, 255, 0.4);
+  background: rgba(0, 242, 255, 0.06);
+}
+
+.algo-option.is-selected {
+  border-color: rgba(0, 242, 255, 0.7);
+  background: rgba(0, 242, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(0, 242, 255, 0.25);
+}
+
+.algo-option:has(input:focus-visible) {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.algo-option-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.algo-option-name {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #f4f8ff;
+}
+
+.algo-option-tag {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.algo-option-meta {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.scoring {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.scoring-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.scoring-field {
+  display: flex;
+  flex: 1 1 100px;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.scoring-field input {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(4, 8, 18, 0.6);
+  color: #f4f8ff;
+  font-family: var(--mono);
+  font-size: 1rem;
+}
+
+.scoring-field input:focus {
+  border-color: var(--cyan);
+}
+
+.config-note {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.config-note--boxed {
+  padding: 1rem 1.2rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.04);
+}
+
+.run-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.8rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.run-error {
+  margin-top: 1rem;
+  color: #fca5a5;
+  font-size: 0.88rem;
+}
+
+/* Complexity gauge -------------------------------------------------------- */
+
+.gauge {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+  padding: 1.6rem;
+}
+
+.gauge-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.gauge-shape {
+  padding: 0.25rem 0.55rem;
+  border: 1px solid rgba(0, 242, 255, 0.4);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.gauge-shape--linear {
+  border-color: rgba(255, 215, 0, 0.5);
+  color: var(--gold);
+}
+
+.gauge-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.gauge-value {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  color: #f4f8ff;
+}
+
+.gauge-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+}
+
+.gauge-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(0, 242, 255, 0.4), var(--cyan));
+  transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.gauge-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.gauge-foot b {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  color: var(--cyan);
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .config-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gauge {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .lab-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .lab-spine {
+    display: none;
+  }
+
+  .algo-options {
+    grid-template-columns: 1fr;
+  }
+
+  .seq-panel-head p {
+    min-height: 0;
+  }
+}

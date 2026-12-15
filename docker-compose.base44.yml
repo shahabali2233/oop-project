@@ -1,0 +1,45 @@
+name: helix-lab
+
+services:
+  web:
+    image: node:22-bookworm-slim
+    working_dir: /workspace
+    labels:
+      base44.project: 'Helix Lab'
+      base44.kind: web
+      base44.port: '3000'
+    ports:
+      - '3000:3000'
+    environment:
+      - BASE44_PREVIEW_MODE
+      - BASE44_SANDBOX_HOST_DOMAIN
+      - BASE44_PUBLIC_HOST_SUFFIX
+      - __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS
+      - CHOKIDAR_USEPOLLING=true
+    volumes:
+      - '${BASE44_PROJECT_ROOT}:/workspace'
+      - node_modules:/workspace/node_modules
+    command:
+      - sh
+      - -ec
+      - |
+        if [ -f package-lock.json ]; then
+          npm ci --no-audit --no-fund
+        else
+          npm install --no-audit --no-fund
+        fi
+        exec npm run dev -- --host 0.0.0.0 --port 3000
+    restart: on-failure
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 120s
+
+volumes:
+  node_modules:
